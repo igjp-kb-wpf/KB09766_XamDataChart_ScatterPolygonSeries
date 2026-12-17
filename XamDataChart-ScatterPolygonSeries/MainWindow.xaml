@@ -1,0 +1,55 @@
+﻿<Window xmlns:ig="http://schemas.infragistics.com/xaml"  x:Class="XamDataChart_ScatterPolygonSeries.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XamDataChart_ScatterPolygonSeries"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+         <ig:XamDataChart>
+            <ig:XamDataChart.Axes>
+                <ig:NumericXAxis x:Name="xAxis" 
+                                 MinimumValue="0" 
+                                 MaximumValue="16" 
+                                 Interval="4"
+                                 >
+                </ig:NumericXAxis>
+                <ig:NumericYAxis x:Name="yAxis" 
+                                 MinimumValue="-4" 
+                                 MaximumValue="8" 
+                                 Interval="1" />
+            </ig:XamDataChart.Axes>
+            <ig:XamDataChart.Series>
+                <!--塗りつぶし領域のシリーズ-->
+                <ig:ScatterPolygonSeries 
+                    ItemsSource="{Binding Path=Nodes1}"
+                    Title="Series1"
+                    ShapeMemberPath="Points"
+                    XAxis="{Binding ElementName=xAxis}"
+                    YAxis="{Binding ElementName=yAxis}" >
+                </ig:ScatterPolygonSeries>
+                <ig:ScatterPolygonSeries 
+                    ItemsSource="{Binding Path=Nodes2}"
+                    Title="Series2"
+                    ShapeMemberPath="Points" 
+                    XAxis="{Binding ElementName=xAxis}"
+                    YAxis="{Binding ElementName=yAxis}" >
+                </ig:ScatterPolygonSeries>
+                <!--塗りつぶし領域の境界線シリーズ-->
+                <ig:ScatterLineSeries 
+                    ItemsSource="{Binding Path=SolidLine1}" 
+                    XAxis="{Binding ElementName=xAxis}"
+                    YAxis="{Binding ElementName=yAxis}"
+                    XMemberPath="X" 
+                    YMemberPath="Y"/>
+                <ig:ScatterLineSeries 
+                    ItemsSource="{Binding Path=SolidLine2}" 
+                    XAxis="{Binding ElementName=xAxis}"
+                    YAxis="{Binding ElementName=yAxis}"
+                    XMemberPath="X" 
+                    YMemberPath="Y"/>
+            </ig:XamDataChart.Series>
+        </ig:XamDataChart>
+    </Grid>
+</Window>
